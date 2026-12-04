@@ -67,19 +67,19 @@ html{height:100%;overflow:auto}body{margin:0;color:var(--ink);background:var(--b
 #adminLoadingOverlay{z-index:10000}
 
 /* ===== Website overrides (v1.7.22 web) ===== */
-.web-body{width:100%;max-width:560px;margin:0 auto;height:auto;min-height:100vh;max-height:none;overflow-y:visible;padding-bottom:110px}
+.web-body{width:100%;max-width:100%;margin:0 auto;height:auto;min-height:100vh;max-height:none;overflow-y:visible;padding-bottom:110px}
 .web-body .app-header{position:sticky}
 .web-body .bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 20px);max-width:540px}
 .web-body .toast{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 40px);max-width:520px}
-/* Tablet: a bit wider, same single-column phone layout */
+/* Tablet / wide phone viewport: full width, no empty side space */
 @media(min-width:768px){
-  .web-body{max-width:720px}
+  .web-body{max-width:100%}
   .web-body .bottom-nav{max-width:620px}
   .category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 /* PC: wide dynamic layout — cards in 2 columns, categories in 6 */
 @media(min-width:1024px){
-  .web-body{max-width:1080px}
+  .web-body{max-width:min(1080px,calc(100% - 16px))}
   .web-body main{padding:16px 24px 24px}
   .category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .place-card-list{grid-template-columns:repeat(2,minmax(0,1fr))}
